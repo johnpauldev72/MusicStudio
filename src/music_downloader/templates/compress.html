@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Compress Files — Music Studio{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>File Compressor (Up to 1 GB)</h1>
+  <p class="sub">Upload video, audio, or any file (max 1 GB). Video &rarr; H.265 MP4, Audio &rarr; Opus, Other &rarr; LZMA (.xz).</p>
+  <div class="opts">
+    <label class="field">
+      <span>Select file (max 1 GB)</span>
+      <input type="file" id="fileInput">
+    </label>
+    <label class="field">
+      <span>Target max size in MB (optional)</span>
+      <input type="number" id="targetMb" min="1" max="1000" step="1" placeholder="Auto (smallest)">
+    </label>
+  </div>
+  <button id="compressBtn">Upload &amp; Compress</button>
+  <div class="bar"><div id="cFill"></div></div>
+  <div id="cStatus" class="sub" style="margin:0;">Idle</div>
+</div>
+
+<div class="card">
+  <h2>Compressed Files (<span id="cCount">0</span>)</h2>
+  <div id="cFiles" class="sub" style="margin:0;">No compressed files yet.</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>initCompressPage();</script>
+{% endblock %}

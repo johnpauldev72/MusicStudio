@@ -1,0 +1,21 @@
+[project]
+name = "music-downloader"
+version = "0.1.0"
+description = "Local Music & Media Studio powered by yt-dlp, ffmpeg, and uv — batch music downloader, auto-trim intro/outro silence, video cutter, and up-to-1GB file compressor with a Jinja2 web UI."
+readme = "README.md"
+authors = [
+    { name = "johnpauldev72", email = "johnpaul.dev72@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "jinja2>=3.1.0",
+    "yt-dlp>=2026.10.21",
+]
+
+[project.scripts]
+music-downloader = "music_downloader:main"
+music-downloader-ui = "music_downloader.ui:run_ui"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"

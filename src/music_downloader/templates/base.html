@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Music Studio{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Music Studio</div>
+      <nav class="nav">
+        <a href="/" class="nav-link {% if active_page == 'download' %}active{% endif %}">Download Music</a>
+        <a href="/trim" class="nav-link {% if active_page == 'trim' %}active{% endif %}">Trim Music</a>
+        <a href="/cut" class="nav-link {% if active_page == 'cut' %}active{% endif %}">Cut Video</a>
+        <a href="/compress" class="nav-link {% if active_page == 'compress' %}active{% endif %}">Compress Files</a>
+      </nav>
+      <div class="side-foot">
+        <div style="display:grid;gap:6px;margin-bottom:10px;">
+          <button type="button" class="btn-sec" id="cleanUploads">Clean Up Uploads</button>
+          <button type="button" class="btn-sec" id="cleanAll">Clean Up All Files</button>
+        </div>
+        <div>yt-dlp &bull; ffmpeg &bull; uv</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

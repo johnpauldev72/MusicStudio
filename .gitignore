@@ -1,0 +1,12 @@
+# Local media & upload folders (never commit large binaries to GitHub)
+downloads/
+cut_videos/
+uploads/
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/

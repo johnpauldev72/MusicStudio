@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Download Music — Music Studio{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>Batch Music Downloader</h1>
+  <p class="sub">Paste YouTube / music / playlist links (one per line). Converts to 192kbps MP3.</p>
+  <textarea id="urls" placeholder="https://www.youtube.com/watch?v=&#10;https://music.youtube.com/watch?v="></textarea>
+  <div class="opts">
+    <label class="chk"><input type="checkbox" id="trimSilence" checked> Auto-trim dead air (intro &amp; outro)</label>
+    <select id="silenceDb" title="Silence threshold">
+      <option value="-35">Aggressive (-35 dB)</option>
+      <option value="-40" selected>Balanced (-40 dB)</option>
+      <option value="-50">Gentle (-50 dB)</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="trimNonMusic" checked> Skip non-music intro/outro (SponsorBlock)</label>
+  </div>
+  <button id="go">Download Batch</button>
+  <div class="bar"><div id="fill"></div></div>
+  <div id="status" class="sub" style="margin:0 0 8px;">Idle</div>
+  <div id="log" class="log">Ready.</div>
+</div>
+
+<div class="card">
+  <h2>Downloaded Tracks (<span id="count">0</span>)</h2>
+  <div id="files" class="sub" style="margin:0;">No tracks yet.</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>initDownloadPage();</script>
+{% endblock %}

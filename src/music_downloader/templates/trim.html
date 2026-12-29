@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Trim Music — Music Studio{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>Trim Music (Intro &amp; Outro)</h1>
+  <p class="sub">Auto-trims dead air and dull intro right up to ~2 seconds before the song opening, plus trailing outro silence.</p>
+
+  <div class="opts">
+    <label class="field">
+      <span>Pick from downloaded tracks</span>
+      <select id="existingTrack">
+        <option value="">-- Choose a downloaded track --</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Or upload audio file</span>
+      <input type="file" id="trimFile" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.opus">
+    </label>
+  </div>
+
+  <div class="opts">
+    <label class="field">
+      <span>Lead-in before opening (sec)</span>
+      <input type="number" id="leadInSec" value="2.0" min="0" max="10" step="0.5">
+    </label>
+    <label class="field">
+      <span>Intro detection sensitivity</span>
+      <select id="trimDb">
+        <option value="-30">Strict (-30 dB — cuts soft/dull intros)</option>
+        <option value="-35" selected>Balanced (-35 dB)</option>
+        <option value="-45">Gentle (-45 dB — silence only)</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Manual start (sec, optional)</span>
+      <input type="number" id="startSec" min="0" step="0.5" placeholder="Auto">
+    </label>
+    <label class="field">
+      <span>Manual end (sec, optional)</span>
+      <input type="number" id="endSec" min="0" step="0.5" placeholder="Auto">
+    </label>
+  </div>
+
+  <button id="trimBtn">Trim Track</button>
+  <div class="bar"><div id="tFill"></div></div>
+  <div id="tStatus" class="sub" style="margin:0;">Idle</div>
+</div>
+
+<div class="card">
+  <h2>Trimmed Tracks (<span id="tCount">0</span>)</h2>
+  <div id="tFiles" class="sub" style="margin:0;">No trimmed tracks yet.</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>initTrimPage();</script>
+{% endblock %}

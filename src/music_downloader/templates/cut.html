@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Cut Video — Music Studio{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>Video Cutter</h1>
+  <p class="sub">Upload a video (max 1 GB), pick Start &amp; End times (seconds or MM:SS), and save clips to <code>cut_videos/</code>.</p>
+
+  <div class="opts">
+    <label class="field">
+      <span>Select video file (max 1 GB)</span>
+      <input type="file" id="cutFile" accept="video/*,.mp4,.mov,.mkv,.webm,.avi">
+    </label>
+  </div>
+
+  <video id="cutPreview" class="preview-video" controls style="display:none;"></video>
+
+  <div class="opts">
+    <label class="field">
+      <span>Start time (sec or MM:SS)</span>
+      <input type="text" id="cutStart" value="00:00" placeholder="00:00">
+    </label>
+    <button type="button" class="btn-sec" id="markStart">Set Start from Preview</button>
+    <label class="field">
+      <span>End time (optional, MM:SS)</span>
+      <input type="text" id="cutEnd" placeholder="End of video">
+    </label>
+    <button type="button" class="btn-sec" id="markEnd">Set End from Preview</button>
+  </div>
+
+  <div class="opts">
+    <label class="chk"><input type="checkbox" id="fastCopy" checked> Fast lossless cut (uncheck for exact frame-accurate cut)</label>
+  </div>
+
+  <button id="cutBtn">Cut Video</button>
+  <div class="bar"><div id="vFill"></div></div>
+  <div id="vStatus" class="sub" style="margin:0;">Idle</div>
+</div>
+
+<div class="card">
+  <h2>Cut Videos in <code>cut_videos/</code> (<span id="vCount">0</span>)</h2>
+  <div id="vFiles" class="sub" style="margin:0;">No cut videos yet.</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>initCutPage();</script>
+{% endblock %}
